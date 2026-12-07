@@ -1,0 +1,290 @@
+{
+  "courses": [
+    {
+      "id": "crs_cs301",
+      "code": "CS 301",
+      "title": "Distributed Systems & Consensus",
+      "instructor": "Prof. Elena Vance",
+      "schedule": "Mon / Wed · 10:30 – 11:50",
+      "location": "Gates Hall 204",
+      "term": "Fall 2026",
+      "accentHex": "#1D4ED8",
+      "createdAt": "2026-11-23T15:45:03.324Z"
+    },
+    {
+      "id": "crs_econ214",
+      "code": "ECON 214",
+      "title": "Econometrics & Causal Inference",
+      "instructor": "Dr. Marcus Chen",
+      "schedule": "Tue / Thu · 13:30 – 14:50",
+      "location": "Sterling Wing 112",
+      "term": "Fall 2026",
+      "accentHex": "#0F766E",
+      "createdAt": "2026-11-23T15:45:03.324Z"
+    },
+    {
+      "id": "crs_bio205",
+      "code": "BIO 205",
+      "title": "Molecular Cell Physiology",
+      "instructor": "Prof. Nadia Okafor",
+      "schedule": "Mon / Wed / Fri · 09:00 – 09:50",
+      "location": "Bioscience Lab 3B",
+      "term": "Fall 2026",
+      "accentHex": "#B45309",
+      "createdAt": "2026-11-23T15:45:03.324Z"
+    },
+    {
+      "id": "crs_hist180",
+      "code": "HIST 180",
+      "title": "History of Scientific Thought",
+      "instructor": "Prof. Arthur Pendelton",
+      "schedule": "Tue / Thu · 15:30 – 16:50",
+      "location": "Old Main 308",
+      "term": "Fall 2026",
+      "accentHex": "#4338CA",
+      "createdAt": "2026-11-23T15:45:03.324Z"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note_raft_14",
+      "courseId": "crs_cs301",
+      "title": "Raft Leader Election & Split-Vote Prevention",
+      "lectureNumber": 14,
+      "lectureDate": "2026-12-06",
+      "summary": "How randomized election timeouts and term monotonic counters guarantee safety under network partitions.",
+      "content": "## Core Safety Invariant\nEvery server stores a monotonically increasing `currentTerm` on stable storage before responding to RPCs. If a candidate or leader discovers its term is out of date, it immediately reverts to follower state.\n\n### Election Timeout Calibration\n- Broadcast time << election timeout << MTBF\n- Typical timeout window: **150ms – 300ms** chosen uniformly at random\n- Heartbeat interval should be at least 3x shorter than minimum election timeout to prevent spurious elections\n\n### Log Matching Property\n1. If two entries in different logs have the same index and term, they store the same command.\n2. If two entries in different logs have the same index and term, the logs are identical in all preceding entries.\n\n### Exam & Lab Notes\nRemember to persist `votedFor` atomically alongside `currentTerm` before sending RequestVoteReply. Without disk flush on `votedFor`, a crashed node could vote twice in the same term and violate Election Safety.",
+      "keyTakeaways": [
+        "At most one leader can be elected in a given term (Election Safety).",
+        "Candidates only win if their log is at least as up-to-date as any majority quorum.",
+        "Persist currentTerm and votedFor before answering RPCs."
+      ],
+      "topics": [
+        "Consensus",
+        "Raft",
+        "Fault Tolerance"
+      ],
+      "pinned": true,
+      "createdAt": "2026-12-06T15:45:03.324Z",
+      "updatedAt": "2026-12-07T11:45:03.324Z"
+    },
+    {
+      "id": "note_iv_11",
+      "courseId": "crs_econ214",
+      "title": "Instrumental Variables & Weak Instrument Diagnostics",
+      "lectureNumber": 11,
+      "lectureDate": "2026-12-05",
+      "summary": "Two-stage least squares estimation, exclusion restriction assumptions, and first-stage F-statistic thresholds.",
+      "content": "## Identifying Causal Effects with IV\nWhen treatment $D_i$ is correlated with unobserved confounders $u_i$, OLS yields biased estimates. A valid instrument $Z_i$ must satisfy:\n\n1. **Relevance**: $\\text{Cov}(Z_i, D_i) \\neq 0$ (testable via first-stage regression)\n2. **Exclusion Restriction**: $Z_i$ affects outcome $Y_i$ *only* through $D_i$ (untestable; requires institutional argument)\n3. **Independence**: $Z_i$ is as good as randomly assigned conditional on covariates\n\n### Weak Instruments Warning\n- Rule of thumb: First-stage F-statistic should exceed **10** (Stock & Yogo) or **104.7** for strict tF inference (Lee et al.).\n- When instruments are weak, 2SLS is biased toward OLS in finite samples and standard errors understate uncertainty.\n\n### Stata / R Checklist for Problem Set 4\n- Always report reduced-form and first-stage coefficients separately before showing 2SLS table.\n- Cluster standard errors at the policy assignment level (state or district).",
+      "keyTakeaways": [
+        "Exclusion restriction cannot be proven with data alone—justify via mechanism.",
+        "Report first-stage F-stat and reduced form alongside 2SLS estimates.",
+        "LATE captures the causal effect specifically for compliers."
+      ],
+      "topics": [
+        "2SLS",
+        "Causal Inference",
+        "Diagnostics"
+      ],
+      "pinned": true,
+      "createdAt": "2026-12-05T15:45:03.324Z",
+      "updatedAt": "2026-12-05T15:45:03.324Z"
+    },
+    {
+      "id": "note_bio_09",
+      "courseId": "crs_bio205",
+      "title": "ATP Synthase Rotary Catalysis & Proton Motive Force",
+      "lectureNumber": 9,
+      "lectureDate": "2026-12-04",
+      "summary": "Chemiosmotic coupling across the inner mitochondrial membrane and conformational states of the F1 catalytic head.",
+      "content": "## Chemiosmotic Gradient Components\nThe electrochemical proton motive force ($\\Delta p$) combines both:\n- Chemical pH gradient ($\\Delta \\text{pH}$, matrix alkaline ~pH 7.8 vs intermembrane space ~pH 7.0)\n- Electrical membrane potential ($\\Delta \\Psi$, ~150–180 mV negative inside)\n\n### F0F1 Mechanical Cycle\n- **F0 ring (c-ring)**: Proton translocation drives rotation of the c-subunit ring and central $\\gamma$-stalk.\n- **F1 catalytic beta subunits**: Cycle through three asymmetric conformations (**Open**, **Loose**, **Tight**) per 120-degree rotation.\n- Energy from proton flow is primarily used to *release* tightly bound ATP from the Tight state, rather than to synthesize the phosphodiester bond itself.\n\n### Wet Lab Prep\nCheck calibration curves for the mitochondrial oxygen-electrode assay before Thursday's lab report submission.",
+      "keyTakeaways": [
+        "Proton gradient energy drives product release from the Tight beta conformation.",
+        "10–12 protons yield ~3 ATP molecules per full 360° rotation in mammalian mitochondria."
+      ],
+      "topics": [
+        "Bioenergetics",
+        "Mitochondria",
+        "Enzyme Kinetics"
+      ],
+      "pinned": false,
+      "createdAt": "2026-12-04T15:45:03.324Z",
+      "updatedAt": "2026-12-04T15:45:03.324Z"
+    },
+    {
+      "id": "note_hist_08",
+      "courseId": "crs_hist180",
+      "title": "Kepler, Tycho Brahe & Empirical Planetary Tables",
+      "lectureNumber": 8,
+      "lectureDate": "2026-12-02",
+      "summary": "How Brahe’s Uraniborg observational precision forced Kepler to abandon circular epicycles for elliptical orbits.",
+      "content": "## The 8 Arcminute Discrepancy\nTycho Brahe’s naked-eye quadrant measurements at Uraniborg achieved an unprecedented accuracy of ~1–2 arcminutes. When Kepler fitted Copernican circular models to Mars, an **8-arcminute residual** remained.\n\n### Key Turning Point\nInstead of dismissing the discrepancy as observational noise, Kepler trusted Brahe’s data and reformulated planetary kinematics in *Astronomia Nova* (1609):\n- **First Law**: Orbits are ellipses with the Sun at one focus.\n- **Second Law**: Radius vector sweeps equal areas in equal times (physicalizing astronomy via solar force).\n\n### Seminar Essay Prompt\nContrast Osiander's instrumentalist preface to *De Revolutionibus* with Kepler's realist demand for physical causes (*physica coelestis*).",
+      "keyTakeaways": [
+        "8 arcminutes of Martian orbital error broke 2,000 years of circular dogma.",
+        "Kepler shifted astronomy from geometric saving-of-appearances to physical dynamics."
+      ],
+      "topics": [
+        "Scientific Revolution",
+        "Historiography",
+        "Astronomy"
+      ],
+      "pinned": false,
+      "createdAt": "2026-12-02T15:45:03.324Z",
+      "updatedAt": "2026-12-02T15:45:03.324Z"
+    }
+  ],
+  "assignments": [
+    {
+      "id": "asg_raft_lab",
+      "courseId": "crs_cs301",
+      "linkedNoteId": "note_raft_14",
+      "title": "Lab 3: Raft Leader Election & Persistence Tests",
+      "description": "Implement RequestVote RPCs, randomized election timeouts, and crash-recovery disk state in Go.",
+      "dueAt": "2026-12-07T17:30:03.324Z",
+      "status": "in_progress",
+      "priority": "high",
+      "estimatedHours": 6,
+      "weightPercent": 15,
+      "reminderOffsets": [
+        2880,
+        1440,
+        120,
+        30
+      ],
+      "snoozedUntil": null,
+      "createdAt": "2026-12-01T15:45:03.324Z",
+      "updatedAt": "2026-12-07T13:45:03.324Z"
+    },
+    {
+      "id": "asg_econ_ps4",
+      "courseId": "crs_econ214",
+      "linkedNoteId": "note_iv_11",
+      "title": "Problem Set 4: 2SLS Wage & Schooling Estimation",
+      "description": "Estimate quarter-of-birth IV specifications, compute first-stage F-statistics, and interpret LATE.",
+      "dueAt": "2026-12-08T13:45:03.324Z",
+      "status": "todo",
+      "priority": "high",
+      "estimatedHours": 4,
+      "weightPercent": 10,
+      "reminderOffsets": [
+        2880,
+        1440,
+        120,
+        30
+      ],
+      "snoozedUntil": null,
+      "createdAt": "2026-12-02T15:45:03.324Z",
+      "updatedAt": "2026-12-06T15:45:03.324Z"
+    },
+    {
+      "id": "asg_bio_lab",
+      "courseId": "crs_bio205",
+      "linkedNoteId": "note_bio_09",
+      "title": "Wet Lab Report: Oxygen Consumption & Uncouplers",
+      "description": "Plot State 3 / State 4 respiration rates after oligomycin and DNP addition; include error bars.",
+      "dueAt": "2026-12-10T07:45:03.324Z",
+      "status": "todo",
+      "priority": "medium",
+      "estimatedHours": 3.5,
+      "weightPercent": 12,
+      "reminderOffsets": [
+        10080,
+        2880,
+        1440,
+        120
+      ],
+      "snoozedUntil": null,
+      "createdAt": "2026-12-03T15:45:03.324Z",
+      "updatedAt": "2026-12-03T15:45:03.324Z"
+    },
+    {
+      "id": "asg_hist_essay",
+      "courseId": "crs_hist180",
+      "linkedNoteId": "note_hist_08",
+      "title": "Primary Source Essay: Astronomia Nova",
+      "description": "1,800-word analytical paper comparing instrumentalism and physical realism in early Copernicanism.",
+      "dueAt": "2026-12-13T03:45:03.324Z",
+      "status": "todo",
+      "priority": "medium",
+      "estimatedHours": 5,
+      "weightPercent": 20,
+      "reminderOffsets": [
+        10080,
+        2880,
+        1440,
+        120
+      ],
+      "snoozedUntil": null,
+      "createdAt": "2026-12-02T15:45:03.324Z",
+      "updatedAt": "2026-12-02T15:45:03.324Z"
+    },
+    {
+      "id": "asg_bio_quiz",
+      "courseId": "crs_bio205",
+      "linkedNoteId": null,
+      "title": "Pre-Lab Quiz 5: Membrane Transport Kinetics",
+      "description": "Online 12-question timed quiz covering Nernst potential and carrier saturation.",
+      "dueAt": "2026-12-07T11:45:03.324Z",
+      "status": "todo",
+      "priority": "high",
+      "estimatedHours": 0.5,
+      "weightPercent": 3,
+      "reminderOffsets": [
+        1440,
+        120,
+        30
+      ],
+      "snoozedUntil": null,
+      "createdAt": "2026-12-04T15:45:03.324Z",
+      "updatedAt": "2026-12-04T15:45:03.324Z"
+    },
+    {
+      "id": "asg_cs_reading",
+      "courseId": "crs_cs301",
+      "linkedNoteId": "note_raft_14",
+      "title": "Paper Critique: Paxos Made Simple",
+      "description": "One-page reading response comparing Lamport’s Synod protocol with Raft’s leader completeness.",
+      "dueAt": "2026-12-06T09:45:03.324Z",
+      "status": "submitted",
+      "priority": "low",
+      "estimatedHours": 1.5,
+      "weightPercent": 5,
+      "reminderOffsets": [
+        1440,
+        120
+      ],
+      "snoozedUntil": null,
+      "createdAt": "2026-11-30T15:45:03.324Z",
+      "updatedAt": "2026-12-06T15:45:03.324Z"
+    }
+  ],
+  "reminderSettings": {
+    "enabled": true,
+    "defaultOffsets": [
+      10080,
+      2880,
+      1440,
+      120,
+      30
+    ],
+    "overdueAlertEnabled": true,
+    "browserNotificationsEnabled": false,
+    "quietHoursEnabled": false,
+    "quietHoursStart": "23:00",
+    "quietHoursEnd": "07:00",
+    "digestHour": "08:30"
+  },
+  "reminderEvents": [
+    {
+      "id": "evt_seed_raft_24h",
+      "assignmentId": "asg_raft_lab",
+      "courseId": "crs_cs301",
+      "title": "Lab 3: Raft Leader Election & Persistence Tests",
+      "offsetMinutes": 1440,
+      "scheduledFor": "2026-12-06T17:30:03.324Z",
+      "triggeredAt": "2026-12-06T17:30:03.324Z",
+      "status": "dismissed",
+      "channel": "in_app"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Noteward",
+  "description": "Academic workspace for structured class notes, assignment deadline tracking, and automated study reminders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
